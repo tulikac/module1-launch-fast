@@ -1,0 +1,55 @@
+@page
+@model OrdersModel
+@{
+    ViewData["Title"] = "My orders";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+    <div>
+        <h1 class="h2 mb-1">My orders</h1>
+        <p class="text-muted mb-0">Recent orders placed through the portal. Use Reorder to repeat an order in one click.</p>
+    </div>
+    <a class="btn btn-accent" asp-page="/Order">Place an order</a>
+</div>
+
+@if (TempData["ReorderMessage"] is string message)
+{
+    <div class="alert alert-warning">@message</div>
+}
+
+<div class="table-responsive card-surface">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Order</th>
+                <th scope="col">Pharmacy</th>
+                <th scope="col">Product</th>
+                <th scope="col" class="text-end">Qty</th>
+                <th scope="col" class="text-end">Total</th>
+                <th scope="col">Placed (UTC)</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td><a asp-page="/Confirmation" asp-route-id="@order.OrderNumber" class="fw-semibold">@order.OrderNumber</a></td>
+                    <td>
+                        <div>@order.PharmacyName</div>
+                        <div class="small text-muted">@order.AccountNumber</div>
+                    </td>
+                    <td>@order.ProductName</td>
+                    <td class="text-end">@order.Quantity</td>
+                    <td class="text-end">@Money.Format(order.Total)</td>
+                    <td>@order.PlacedAt.ToString("dd MMM yyyy, HH:mm")</td>
+                    <td class="text-end">
+                        <form method="post" asp-page-handler="Reorder" asp-route-id="@order.OrderNumber" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-accent">&#8635; Reorder</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

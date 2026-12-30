@@ -1,0 +1,43 @@
+@page "{id}"
+@model ConfirmationModel
+@{
+    ViewData["Title"] = $"Order {Model.Order.OrderNumber}";
+    var order = Model.Order;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card-surface p-4 text-center confirmation">
+            <div class="confirmation-icon" aria-hidden="true">&#10003;</div>
+            <h1 class="h3">Order received</h1>
+            <p class="text-muted">Thank you, @order.PharmacyName. Your order number is</p>
+            <p class="order-number">@order.OrderNumber</p>
+        </div>
+
+        <div class="card-surface p-4 mt-3">
+            <h2 class="h6 text-uppercase text-muted">Order summary</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-5">Account</dt>
+                <dd class="col-sm-7">@order.AccountNumber</dd>
+                <dt class="col-sm-5">Product</dt>
+                <dd class="col-sm-7">@order.ProductName <span class="text-muted">(@order.Sku)</span></dd>
+                <dt class="col-sm-5">Quantity</dt>
+                <dd class="col-sm-7">@order.Quantity</dd>
+                <dt class="col-sm-5">Total</dt>
+                <dd class="col-sm-7 fw-semibold">@Money.Format(order.Total)</dd>
+                <dt class="col-sm-5">Placed</dt>
+                <dd class="col-sm-7">@order.PlacedAt.ToString("dd MMM yyyy, HH:mm") UTC</dd>
+                @if (order.Notes is not null)
+                {
+                    <dt class="col-sm-5">Notes</dt>
+                    <dd class="col-sm-7">@order.Notes</dd>
+                }
+            </dl>
+        </div>
+
+        <div class="d-flex justify-content-center gap-2 mt-4">
+            <a class="btn btn-outline-secondary" asp-page="/Orders">View my orders</a>
+            <a class="btn btn-accent" asp-page="/Order">Place another order</a>
+        </div>
+    </div>
+</div>

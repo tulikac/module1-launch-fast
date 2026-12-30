@@ -1,0 +1,48 @@
+@page
+@model ProductsModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+    <div>
+        <h1 class="h2 mb-1">Products</h1>
+        <p class="text-muted mb-0">Specialty therapies available to order today.</p>
+    </div>
+    <a class="btn btn-accent" asp-page="/Order">Place an order</a>
+</div>
+
+<div class="table-responsive card-surface">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Category</th>
+                <th scope="col">Pack</th>
+                <th scope="col">Storage</th>
+                <th scope="col" class="text-end">Unit price</th>
+                <th scope="col" class="text-end">In stock</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td>
+                        <div class="fw-semibold">@product.Name</div>
+                        <div class="small text-muted">@product.Sku</div>
+                    </td>
+                    <td><span class="badge category-badge">@product.Category</span></td>
+                    <td>@product.PackSize</td>
+                    <td>@product.StorageRequirement</td>
+                    <td class="text-end">@Money.Format(product.UnitPrice)</td>
+                    <td class="text-end">@product.UnitsInStock</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-page="/Order" asp-route-sku="@product.Sku">Order</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

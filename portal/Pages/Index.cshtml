@@ -1,0 +1,61 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <p class="eyebrow">Partner Ordering Portal</p>
+            <h1 class="display-5 fw-semibold">Specialty medicines, delivered to your pharmacy faster.</h1>
+            <p class="lead">
+                Order Caldova specialty therapies for your pharmacy or clinic, check availability
+                and track every order in one place.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-accent btn-lg" asp-page="/Order">Place an order</a>
+                <a class="btn btn-outline-light btn-lg" asp-page="/Products">Browse products</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-card">
+                <h2 class="h6 text-uppercase text-muted mb-3">Today at a glance</h2>
+                <dl class="row mb-0">
+                    <dt class="col-7">Products available</dt>
+                    <dd class="col-5 text-end">@Model.ProductCount</dd>
+                    <dt class="col-7">Units in stock</dt>
+                    <dd class="col-5 text-end">@Model.UnitsInStock.ToString("N0")</dd>
+                    <dt class="col-7">Cold-chain lines</dt>
+                    <dd class="col-5 text-end">@Model.ColdChainCount</dd>
+                    <dt class="col-7">Recent orders</dt>
+                    <dd class="col-5 text-end">@Model.RecentOrderCount</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mt-2">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <h2 class="h5">Order in minutes</h2>
+            <p>Pick a product, set the quantity and submit. You get an order number straight away.</p>
+            <a asp-page="/Order">Start an order &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <h2 class="h5">Full product catalogue</h2>
+            <p>Indications, pack sizes and new arrivals, from the Caldova product catalogue.</p>
+            <a asp-page="/Catalogue">View the catalogue &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <h2 class="h5">Track your orders</h2>
+            <p>See every order your pharmacy has placed, with totals and dates.</p>
+            <a asp-page="/Orders">My orders &rarr;</a>
+        </div>
+    </div>
+</section>

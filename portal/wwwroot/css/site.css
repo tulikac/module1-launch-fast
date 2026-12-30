@@ -1,0 +1,214 @@
+:root {
+    --caldova-navy: #0b2545;
+    --caldova-teal: #13817f;
+    --caldova-teal-dark: #0d6563;
+    --caldova-accent: #f2a541;
+    --caldova-bg: #f4f7f9;
+    --caldova-border: #dde5eb;
+}
+
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    background: var(--caldova-bg);
+    color: #1d2a35;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--caldova-teal-dark);
+}
+
+.caldova-nav {
+    background: var(--caldova-navy);
+}
+
+.caldova-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.caldova-nav .nav-link:hover,
+.caldova-nav .nav-link:focus {
+    color: #fff;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 0.6rem;
+    background: var(--caldova-teal);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.brand-name {
+    display: block;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.brand-sub {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--caldova-accent);
+    line-height: 1.1;
+}
+
+.btn-accent {
+    background: var(--caldova-accent);
+    border-color: var(--caldova-accent);
+    color: var(--caldova-navy);
+    font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background: #e0922c;
+    border-color: #e0922c;
+    color: var(--caldova-navy);
+}
+
+.btn-outline-primary {
+    color: var(--caldova-teal-dark);
+    border-color: var(--caldova-teal);
+}
+
+.btn-outline-primary:hover {
+    background: var(--caldova-teal);
+    border-color: var(--caldova-teal);
+    color: #fff;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--caldova-navy), var(--caldova-teal));
+    color: #fff;
+    border-radius: 1rem;
+    padding: 2.5rem;
+}
+
+.hero .lead {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    color: var(--caldova-accent);
+    font-weight: 600;
+}
+
+.hero-card {
+    background: #fff;
+    color: #1d2a35;
+    border-radius: 0.8rem;
+    padding: 1.5rem;
+}
+
+.hero-card dd {
+    font-weight: 600;
+}
+
+.feature-card,
+.catalog-card,
+.card-surface {
+    background: #fff;
+    border: 1px solid var(--caldova-border);
+    border-radius: 0.8rem;
+}
+
+.feature-card,
+.catalog-card {
+    padding: 1.5rem;
+}
+
+.card-surface .table {
+    --bs-table-bg: transparent;
+}
+
+.card-surface .table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #5b6b78;
+}
+
+.category-badge {
+    background: #e3f2f1;
+    color: var(--caldova-teal-dark);
+    font-weight: 600;
+}
+
+.catalog-source {
+    font-size: 0.85rem;
+    background: #fff;
+    border: 1px solid var(--caldova-border);
+    border-radius: 2rem;
+    padding: 0.35rem 0.9rem;
+}
+
+.confirmation-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: #e3f2f1;
+    color: var(--caldova-teal);
+    font-size: 1.8rem;
+    line-height: 3.5rem;
+}
+
+.order-number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--caldova-navy);
+}
+
+.env-banner {
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.35rem;
+    font-size: 0.85rem;
+}
+
+.env-banner-staging {
+    background: repeating-linear-gradient(45deg, #f2a541, #f2a541 12px, #f5b660 12px, #f5b660 24px);
+    color: var(--caldova-navy);
+}
+
+.site-footer {
+    background: #fff;
+    border-top: 1px solid var(--caldova-border);
+    color: #5b6b78;
+    font-size: 0.85rem;
+    padding: 1rem 0;
+}
+
+.runtime-info code {
+    color: var(--caldova-navy);
+}
+
+.form-control:focus,
+.form-select:focus,
+.btn:focus {
+    box-shadow: 0 0 0 0.2rem rgba(19, 129, 127, 0.25);
+}

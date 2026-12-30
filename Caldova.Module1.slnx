@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/catalog/">
+    <Project Path="catalog/Caldova.Catalog.csproj" />
+  </Folder>
+  <Folder Name="/portal/">
+    <Project Path="portal/Caldova.PartnerPortal.csproj" />
+  </Folder>
+</Solution>

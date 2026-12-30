@@ -1,0 +1,61 @@
+@page
+@model CatalogueModel
+@{
+    ViewData["Title"] = "Catalogue";
+    var result = Model.Result;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+    <div>
+        <h1 class="h2 mb-1">Product catalogue</h1>
+        <p class="text-muted mb-0">Indications and product information for the Caldova specialty range.</p>
+    </div>
+    @if (result.Data is { } loaded)
+    {
+        <span class="catalog-source" title="Served by the catalogue container app">
+            Catalogue <strong>v@(loaded.Info.Version)</strong> · @loaded.Info.Agency · container <code>@loaded.Info.Instance</code>
+        </span>
+    }
+</div>
+
+@if (!result.IsConfigured)
+{
+    <div class="alert alert-info">
+        The catalogue service is not connected yet. Set the <code>CATALOG_URL</code> app setting to the catalogue app's URL.
+    </div>
+}
+else if (result.Data is null)
+{
+    <div class="alert alert-warning">@result.Error</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var item in result.Data.Items)
+        {
+            <div class="col-md-6 col-xl-4">
+                <article class="catalog-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge category-badge">@item.Category</span>
+                        @if (item.IsNew)
+                        {
+                            <span class="badge text-bg-warning">New</span>
+                        }
+                    </div>
+                    <h2 class="h5">@item.Name</h2>
+                    <p class="small text-muted mb-2">@item.Sku</p>
+                    <p>@item.Summary</p>
+                    <p class="small mb-3"><strong>Indication:</strong> @item.Indication</p>
+                    @if (Model.IsOrderable(item.Sku))
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-page="/Order" asp-route-sku="@item.Sku">Order</a>
+                    }
+                    else
+                    {
+                        <span class="small text-muted">Ordering opens soon</span>
+                    }
+                </article>
+            </div>
+        }
+    </div>
+}

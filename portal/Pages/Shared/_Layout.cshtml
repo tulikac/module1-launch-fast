@@ -1,0 +1,64 @@
+@inject RuntimeInfo Runtime
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Caldova Partner Ordering Portal</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (Runtime.IsStaging)
+    {
+        <div class="env-banner env-banner-staging" role="status">
+            STAGING SLOT · @Runtime.HostName · build @Runtime.Commit
+        </div>
+    }
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark caldova-nav">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-page="/Index">
+                    <span class="brand-mark" aria-hidden="true">C</span>
+                    <span>
+                        <span class="brand-name">Caldova</span>
+                        <span class="brand-sub">Specialty Direct</span>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" asp-page="/Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Products">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Catalogue">Catalogue</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Orders">My orders</a></li>
+                        <li class="nav-item"><a class="btn btn-accent ms-md-3" asp-page="/Order">Place an order</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container py-4">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span>&copy; @DateTime.UtcNow.Year Caldova Specialty Direct · Partner Ordering Portal · Fictional company for demo purposes</span>
+            <span class="runtime-info" title="Served by Azure App Service">
+                <span class="badge @(Runtime.IsStaging ? "text-bg-warning" : "text-bg-success")">@Runtime.EnvironmentLabel</span>
+                v@(Runtime.Version) · build <code>@Runtime.Commit</code> · instance <code>@Runtime.InstanceId</code>
+            </span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

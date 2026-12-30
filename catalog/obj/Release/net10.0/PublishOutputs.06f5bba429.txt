@@ -1,0 +1,6 @@
+C:\Users\tulikac\AppData\Local\Temp\caldova-catalog-pub\Caldova.Catalog.exe
+C:\Users\tulikac\AppData\Local\Temp\caldova-catalog-pub\appsettings.json
+C:\Users\tulikac\AppData\Local\Temp\caldova-catalog-pub\Caldova.Catalog.dll
+C:\Users\tulikac\AppData\Local\Temp\caldova-catalog-pub\Caldova.Catalog.deps.json
+C:\Users\tulikac\AppData\Local\Temp\caldova-catalog-pub\Caldova.Catalog.runtimeconfig.json
+C:\Users\tulikac\AppData\Local\Temp\caldova-catalog-pub\Caldova.Catalog.pdb

@@ -1,0 +1,55 @@
+@page
+@model OrderModel
+@{
+    ViewData["Title"] = "Place an order";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h2 mb-1">Place an order</h1>
+        <p class="text-muted">Orders placed before 2 pm ship the same day. Cold-chain products ship in validated packaging.</p>
+
+        <form method="post" class="card-surface p-4" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row g-3">
+                <div class="col-md-7">
+                    <label asp-for="Input.PharmacyName" class="form-label"></label>
+                    <input asp-for="Input.PharmacyName" class="form-control" autocomplete="organization" />
+                    <span asp-validation-for="Input.PharmacyName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="Input.AccountNumber" class="form-label"></label>
+                    <input asp-for="Input.AccountNumber" class="form-control" placeholder="PH-12345" />
+                    <span asp-validation-for="Input.AccountNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Input.Sku" class="form-label"></label>
+                    <select asp-for="Input.Sku" asp-items="Model.ProductOptions" class="form-select">
+                        <option value="">Choose a product…</option>
+                    </select>
+                    <span asp-validation-for="Input.Sku" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Input.Quantity" class="form-label"></label>
+                    <input asp-for="Input.Quantity" class="form-control" type="number" min="1" max="500" />
+                    <span asp-validation-for="Input.Quantity" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Input.Notes" class="form-label"></label>
+                    <textarea asp-for="Input.Notes" class="form-control" rows="2" placeholder="Delivery instructions, dock hours…"></textarea>
+                    <span asp-validation-for="Input.Notes" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a class="btn btn-outline-secondary" asp-page="/Products">Cancel</a>
+                <button type="submit" class="btn btn-accent">Submit order</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,113 @@
+:root {
+    --navy: #0b2545;
+    --teal: #13817f;
+    --accent: #f2a541;
+    --border: #dde5eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: #f4f7f9;
+    color: #1d2a35;
+}
+
+.wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+header {
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    color: #fff;
+    padding: 2rem 0;
+}
+
+header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.meta {
+    margin: 0;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    padding: 1.5rem 0;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+    padding: 1.25rem;
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    margin: 0.6rem 0 0.2rem;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tag {
+    background: #e3f2f1;
+    color: #0d6563;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.4rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.tag.new {
+    background: var(--accent);
+    color: var(--navy);
+}
+
+.sku {
+    color: #5b6b78;
+    font-size: 0.85rem;
+    margin: 0 0 0.6rem;
+}
+
+.indication {
+    font-size: 0.9rem;
+}
+
+footer {
+    color: #5b6b78;
+    font-size: 0.85rem;
+    padding-bottom: 2rem;
+}
